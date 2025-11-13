@@ -27,7 +27,11 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("Error Boundary caught an error:", error, errorInfo);
+    // Log errors only in development
+    if (import.meta.env.DEV) {
+      console.error("Error Boundary caught an error:", error, errorInfo);
+    }
+    // In production, you could send this to an error tracking service like Sentry
   }
 
   resetError = () => {
